@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A216732_Danish_DrNorizal_Project2 | e-Portfolio</title>
+  <style>
+    :root {
+      --primary: #b8860b;      /* SDG 12 amber-gold */
+      --primary-dark: #8f6505;
+      --primary-soft: #fdf6e3;
+      --accent: #2e6f40;       /* subtle sustainability green */
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --border: #e5dfd3;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(31, 41, 55, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Sticky Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: var(--primary-dark);
+    }
+
+    /* Layout Helpers */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    section {
+      padding: 3.25rem 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 76px;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      font-size: 1rem;
+    }
+
+    /* Hero / Home Section */
+    .hero {
+      background: linear-gradient(135deg, #fffdf8 0%, var(--primary-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .meta-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      font-size: 0.95rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+    }
+
+    .meta-label {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .meta-value {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .sdg-box {
+      margin-top: 1.25rem;
+      background: #ffffff;
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.96rem;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border: 1px solid #ecd9a4;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .reflection-note {
+      background: #faf9f6;
+      border-left: 3px solid var(--accent);
+      padding: 0.7rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    /* Responsive YouTube Embed */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #111827;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.6rem 1.05rem;
+      border-radius: 8px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Reflection & Skills & Resources */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      list-style: none;
+    }
+
+    .skills-list li {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #ead49b;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .resources-list {
+      padding-left: 1.25rem;
+      color: var(--muted);
+    }
+
+    .resources-list li {
+      margin-bottom: 0.6rem;
+    }
+
+    .resources-list a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .resources-list a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.75rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 1.65rem;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      nav ul {
+        gap: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">Danish Ariffin <span>| e-Portfolio</span></a>
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#labs">Labs</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#resources">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home">
+      <div class="hero">
+        <div>
+          <span class="badge">SDG 12: Responsible Consumption &amp; Production</span>
+          <h1>Mobile Programming e-Portfolio</h1>
+          <p>
+            Hi, I am <strong>Danish Ariffin Bin Kamrul Ariffin</strong>, a Computer Science student at Universiti Kebangsaan Malaysia (UKM). This portfolio documents my hands-on progression through labs and projects in mobile application programming, culminating in <strong>UseItUp</strong>—an app focused on reducing everyday waste through smarter tracking and resource use.
+          </p>
+          <div class="sdg-box">
+            <strong>Why SDG 12 Matters:</strong> Responsible consumption and production matters to me because small, everyday choices around what we buy, track, and reuse can significantly reduce unnecessary waste and help build more sustainable habits in our communities.
+          </div>
+        </div>
+
+        <aside class="meta-card" aria-label="Student Profile Details">
+          <div class="meta-row">
+            <span class="meta-label">Name</span>
+            <span class="meta-value">Danish Ariffin Bin Kamrul Ariffin</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Matric No.</span>
+            <span class="meta-value">A216732</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Programme</span>
+            <span class="meta-value">Bachelor of Computer Science with Honours</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Instructor</span>
+            <span class="meta-value">Dr. Norizal</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Featured App</span>
+            <span class="meta-value">UseItUp</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- LABS -->
+    <section id="labs">
+      <h2 class="section-title">Lab Submissions</h2>
+      <p class="section-subtitle">Weekly practical labs covering core Android development and Jetpack Compose concepts.</p>
+
+      <div class="grid">
+        <!-- Lab 1 -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Lab 1: UI Fundamentals</h3>
+            <span class="pill">Jetpack Compose</span>
+          </div>
+          <p>Building structured user interfaces using declarative layouts, text, images, and basic styling.</p>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/VJ7rTMi18Vw" title="Lab 1 UI Fundamentals video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="reflection-note">
+            <strong>Reflection:</strong> In Lab 1, I learned how declarative UI in Jetpack Compose simplifies designing clean screen layouts compared to traditional XML. It helped me understand how spacing, alignment, and component hierarchy work together to create readable mobile screens.
+          </div>
+        </article>
+
+        <!-- Lab 2 -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Lab 2: Interaction &amp; State</h3>
+            <span class="pill">State Management</span>
+          </div>
+          <p>Handling user input, button clicks, and reactive state updates within interactive screens.</p>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/FHsbOSgwU_8" title="Lab 2 Interaction video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="reflection-note">
+            <strong>Reflection:</strong> Lab 2 taught me how state drives UI updates in real time whenever a user interacts with the app. Debugging input handling gave me a clearer grasp of recomposition and managing user-driven events cleanly.
+          </div>
+        </article>
+
+        <!-- Lab 3 -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Lab 3: Material Design</h3>
+            <span class="pill">UI/UX</span>
+          </div>
+          <p>Applying Material Design 3 theming, typography, color schemes, and consistent card components.</p>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/qGHlsalnje0" title="Lab 3 Material Design video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="reflection-note">
+            <strong>Reflection:</strong> Through Lab 3, I saw how consistent color palettes, typography scales, and elevation make an app feel cohesive and easier to navigate. Applying Material Design guidelines directly influenced how I themed my SDG 12 project.
+          </div>
+        </article>
+
+        <!-- Lab 4 -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Lab 4: Navigation</h3>
+            <span class="pill">Multi-Screen</span>
+          </div>
+          <p>Connecting multiple composable screens seamlessly using Navigation Compose and route management.</p>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/Y723jy1ssJ4" title="Lab 4 Navigation video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="reflection-note">
+            <strong>Reflection:</strong> Lab 4 showed me how to structure a multi-screen app flow so users can move smoothly between views without losing context. Setting up routes and back-stack behavior became the backbone for both of my course projects.
+          </div>
+        </article>
+
+        <!-- Lab 5 -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Lab 5: Room Database</h3>
+            <span class="pill">Local Persistence</span>
+          </div>
+          <p>Storing, querying, and updating structured data locally on the device using Room.</p>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/kFNsWnpLU8o" title="Lab 5 Room Database video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="reflection-note">
+            <strong>Reflection:</strong> Working with Room in Lab 5 bridged the gap between temporary UI state and real, persistent data. Understanding entities, DAOs, and repositories gave me the foundation to store user items reliably offline in Project 2.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-subtitle">Applied SDG 12 mobile applications combining multi-screen navigation, data persistence, APIs, and sensors.</p>
+
+      <div class="grid">
+        <!-- Project 1 -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Project 1: UseItUp</h3>
+            <span class="pill">SDG 12 &bull; Navigation</span>
+          </div>
+          <p><strong>Problem Statement:</strong> People often overlook items they already own until they expire or go unused, contributing to unnecessary waste. UseItUp provides a multi-screen interface to organize and keep track of items effectively.</p>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/uddW1Qgm6HA" title="Project 1 UseItUp VSR demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="reflection-note">
+            <strong>Lessons Learned:</strong> Building Project 1 strengthened my ability to connect multiple screens with shared state via ViewModel. It also taught me the importance of designing a straightforward user flow before adding more complex backend features.
+          </div>
+          <a href="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Project 2: UseItUp</h3>
+            <span class="pill">SDG 12 &bull; Room, API &amp; Cloud</span>
+          </div>
+          <p><strong>Problem Statement:</strong> Expanding on Project 1, this version tackles waste reduction with offline-ready local storage, live external data, cloud integration, and on-device sensor support across an expanded multi-screen experience.</p>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/LRyQ6kJYqtk" title="Project 2 UseItUp VSR demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="reflection-note">
+            <strong>Lessons Learned:</strong> Integrating Room, external APIs, cloud services, and device hardware taught me how real-world mobile apps coordinate multiple data sources. Managing asynchronous operations and securing API keys in GitHub also gave me valuable practical engineering experience.
+          </div>
+          <a href="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project2" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on GitHub</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section id="reflection">
+      <h2 class="section-title">Reflection &amp; Learning Journey</h2>
+      <p class="section-subtitle">My growth from Lab 1 through Project 2.</p>
+      <div class="panel">
+        <p>
+          Starting from Lab 1, I began by learning how to lay out simple screens with Jetpack Compose, and each subsequent lab steadily added a new layer of interactivity, design polish, and architecture. Moving into Project 1 pushed me to think beyond individual components and focus on how multiple screens and ViewModel state work together for a real user problem aligned with SDG 12. By Project 2, connecting Room for local persistence alongside APIs, cloud features, and hardware sensors challenged me to debug across the full app stack while keeping the interface approachable. Overall, this journey has made me much more confident in building practical, sustainable mobile applications from concept to deployment.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="section-title">Skills &amp; Tech Stack</h2>
+      <p class="section-subtitle">Core technologies and tools used across the labs and projects.</p>
+      <div class="panel">
+        <ul class="skills-list">
+          <li>Kotlin</li>
+          <li>Jetpack Compose</li>
+          <li>Material Design 3</li>
+          <li>Navigation Compose</li>
+          <li>ViewModel &amp; State</li>
+          <li>Room Database</li>
+          <li>REST APIs (Retrofit)</li>
+          <li>Firebase Firestore</li>
+          <li>Android Studio</li>
+          <li>Git &amp; GitHub</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources">
+      <h2 class="section-title">Resources &amp; References</h2>
+      <p class="section-subtitle">Repositories, tools, and acknowledgements.</p>
+      <div class="panel">
+        <ul class="resources-list">
+          <li><strong>Project 1 Repository:</strong> <a href="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1" target="_blank" rel="noopener noreferrer">A216732_Danish_DrNorizal_Project1</a></li>
+          <li><strong>Project 2 Repository:</strong> <a href="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project2" target="_blank" rel="noopener noreferrer">A216732_Danish_DrNorizal_Project2</a></li>
+          <li><strong>Libraries &amp; Platforms:</strong> Android Jetpack Compose, Material 3, Room Persistence Library, Firebase, and YouTube Unlisted Video Hosting.</li>
+          <li><strong>AI Assistance Acknowledgement:</strong> AI assistance (Gemini) was used to help generate the single-file HTML/CSS layout for this e-Portfolio and draft reflective text based on my course work and project details.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Danish Ariffin Bin Kamrul Ariffin (A216732) &mdash; Bachelor of Computer Science with Honours, UKM</p>
+  </footer>
+
+</body>
+</html>

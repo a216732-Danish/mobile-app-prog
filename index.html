@@ -90,6 +90,18 @@ footer{background:var(--surface);border-top:1px solid var(--border);text-align:c
 .lightbox-close{border:0;background:var(--primary);color:#fff;font-weight:700;padding:.35rem .75rem;border-radius:8px;cursor:pointer}
 @media(max-width:860px){header{position:static}section{scroll-margin-top:0}.hero{grid-template-columns:1fr;padding:1.65rem}.flow{grid-template-columns:repeat(2,1fr)}.receipt{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.card:hover,.receipt:hover,.shot-btn:hover img{transform:none}}
+/* Layout tidy-up */
+.shots-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem}
+.shot-item{width:150px}
+.shot-btn{width:100%;aspect-ratio:9/20;background:var(--surface-alt)}
+.shot-btn img{object-fit:contain}
+.shot-item figcaption{flex:1;line-height:1.35}
+#labsGrid .card{display:grid;grid-row:span 5;grid-template-rows:subgrid;gap:.85rem}
+#labsGrid .card.hidden{display:none}
+#labsGrid .card-header{align-self:start}
+#projects .grid{grid-template-columns:1fr}
+#projects .video-wrapper{width:100%;max-width:720px;padding-bottom:0;height:auto;aspect-ratio:16/9;align-self:center}
+#projects .btn{align-self:center;min-width:220px}
 </style>
 </head>
 <body>
@@ -166,10 +178,10 @@ footer{background:var(--surface);border-top:1px solid var(--border);text-align:c
 <div class="shots-label">Lab 1 Screenshot</div>
 <div class="shots-grid">
 <figure class="shot-item">
-<button class="shot-btn" type="button" data-full="assets/labs/lab1.png" data-caption="Lab 1 — UI Fundamentals (lab1.png)">
-<img loading="lazy" src="assets/labs/lab1.png" alt="Lab 1 UI Fundamentals screenshot">
+<button class="shot-btn" type="button" data-full="assets/labs/lab1.png" data-caption="Lab 1: Inventory home screen with selection checkboxes">
+<img loading="lazy" src="assets/labs/lab1.png" alt="Inventory home screen with selection checkboxes">
 </button>
-<figcaption>Lab 1</figcaption>
+<figcaption>Inventory home screen with selection checkboxes</figcaption>
 </figure>
 </div>
 </div>
@@ -190,10 +202,10 @@ footer{background:var(--surface);border-top:1px solid var(--border);text-align:c
 <div class="shots-label">Lab 2 Screenshot</div>
 <div class="shots-grid">
 <figure class="shot-item">
-<button class="shot-btn" type="button" data-full="assets/labs/lab2.png" data-caption="Lab 2 — Interaction &amp; State (lab2.png)">
-<img loading="lazy" src="assets/labs/lab2.png" alt="Lab 2 Interaction and State screenshot">
+<button class="shot-btn" type="button" data-full="assets/labs/lab2.png" data-caption="Lab 2: New inventory dialog with name input">
+<img loading="lazy" src="assets/labs/lab2.png" alt="New inventory dialog with name input">
 </button>
-<figcaption>Lab 2</figcaption>
+<figcaption>New inventory dialog with name input</figcaption>
 </figure>
 </div>
 </div>
@@ -214,10 +226,10 @@ footer{background:var(--surface);border-top:1px solid var(--border);text-align:c
 <div class="shots-label">Lab 3 Screenshot</div>
 <div class="shots-grid">
 <figure class="shot-item">
-<button class="shot-btn" type="button" data-full="assets/labs/lab3.png" data-caption="Lab 3 — Material Design (lab3.png)">
-<img loading="lazy" src="assets/labs/lab3.png" alt="Lab 3 Material Design screenshot">
+<button class="shot-btn" type="button" data-full="assets/labs/lab3.png" data-caption="Lab 3: Home screen with Material 3 theme">
+<img loading="lazy" src="assets/labs/lab3.png" alt="Home screen with Material 3 theme">
 </button>
-<figcaption>Lab 3</figcaption>
+<figcaption>Home screen with Material 3 theme</figcaption>
 </figure>
 </div>
 </div>
@@ -238,16 +250,16 @@ footer{background:var(--surface);border-top:1px solid var(--border);text-align:c
 <div class="shots-label">Lab 4 Screenshots</div>
 <div class="shots-grid">
 <figure class="shot-item">
-<button class="shot-btn" type="button" data-full="assets/labs/lab4_start_screen.png" data-caption="Lab 4 — Start Screen (lab4_start_screen.png)">
-<img loading="lazy" src="assets/labs/lab4_start_screen.png" alt="Lab 4 start screen screenshot">
+<button class="shot-btn" type="button" data-full="assets/labs/lab4_start_screen.png" data-caption="Lab 4: Start screen listing storage inventories">
+<img loading="lazy" src="assets/labs/lab4_start_screen.png" alt="Start screen listing storage inventories">
 </button>
-<figcaption>Start Screen</figcaption>
+<figcaption>Start screen listing storage inventories</figcaption>
 </figure>
 <figure class="shot-item">
-<button class="shot-btn" type="button" data-full="assets/labs/lab4_dest_screen.png" data-caption="Lab 4 — Destination Screen (lab4_dest_screen.png)">
-<img loading="lazy" src="assets/labs/lab4_dest_screen.png" alt="Lab 4 destination screen screenshot">
+<button class="shot-btn" type="button" data-full="assets/labs/lab4_dest_screen.png" data-caption="Lab 4: Pantry details screen with remove button">
+<img loading="lazy" src="assets/labs/lab4_dest_screen.png" alt="Pantry details screen with remove button">
 </button>
-<figcaption>Destination</figcaption>
+<figcaption>Pantry details screen with remove button</figcaption>
 </figure>
 </div>
 </div>
@@ -268,10 +280,10 @@ footer{background:var(--surface);border-top:1px solid var(--border);text-align:c
 <div class="shots-label">Lab 5 Screenshot</div>
 <div class="shots-grid">
 <figure class="shot-item">
-<button class="shot-btn" type="button" data-full="assets/labs/lab5.png" data-caption="Lab 5 — Room Database (lab5.png)">
-<img loading="lazy" src="assets/labs/lab5.png" alt="Lab 5 Room Database screenshot">
+<button class="shot-btn" type="button" data-full="assets/labs/lab5.png" data-caption="Lab 5: Saved inventories stored with Room">
+<img loading="lazy" src="assets/labs/lab5.png" alt="Saved inventories stored with Room">
 </button>
-<figcaption>Lab 5</figcaption>
+<figcaption>Saved inventories stored with Room</figcaption>
 </figure>
 </div>
 </div>
@@ -304,34 +316,34 @@ footer{background:var(--surface);border-top:1px solid var(--border);text-align:c
 <div class="shots-label">Project 1 Screenshots (5 screens)</div>
 <div class="shots-grid">
 <figure class="shot-item">
-<button class="shot-btn" type="button" data-full="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/homescreen.png" data-caption="Project 1 — Home">
-<img loading="lazy" src="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/homescreen.png" alt="Project 1 Home screen">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/homescreen.png" data-caption="Project 1: Home screen with kitchen summary">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/homescreen.png" alt="Home screen with kitchen summary">
 </button>
-<figcaption>Home</figcaption>
+<figcaption>Home screen with kitchen summary</figcaption>
 </figure>
 <figure class="shot-item">
-<button class="shot-btn" type="button" data-full="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/add_food.png" data-caption="Project 1 — Add Food">
-<img loading="lazy" src="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/add_food.png" alt="Project 1 Add Food screen">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/add_food.png" data-caption="Project 1: Add food form with location and priority">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/add_food.png" alt="Add food form with location and priority">
 </button>
-<figcaption>Add Food</figcaption>
+<figcaption>Add food form with location and priority</figcaption>
 </figure>
 <figure class="shot-item">
-<button class="shot-btn" type="button" data-full="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_list.png" data-caption="Project 1 — Food List">
-<img loading="lazy" src="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_list.png" alt="Project 1 Food List screen">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_list.png" data-caption="Project 1: Food list with priority tags">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_list.png" alt="Food list with priority tags">
 </button>
-<figcaption>Food List</figcaption>
+<figcaption>Food list with priority tags</figcaption>
 </figure>
 <figure class="shot-item">
-<button class="shot-btn" type="button" data-full="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_details.png" data-caption="Project 1 — Food Details">
-<img loading="lazy" src="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_details.png" alt="Project 1 Food Details screen">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_details.png" data-caption="Project 1: Food details with priority update">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_details.png" alt="Food details with priority update">
 </button>
-<figcaption>Food Details</figcaption>
+<figcaption>Food details with priority update</figcaption>
 </figure>
 <figure class="shot-item">
-<button class="shot-btn" type="button" data-full="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_priority.png" data-caption="Project 1 — Priority Check">
-<img loading="lazy" src="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_priority.png" alt="Project 1 Priority Check screen">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_priority.png" data-caption="Project 1: Priority check showing what to use first">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_priority.png" alt="Priority check showing what to use first">
 </button>
-<figcaption>Priority Check</figcaption>
+<figcaption>Priority check showing what to use first</figcaption>
 </figure>
 </div>
 </div>
@@ -353,16 +365,16 @@ footer{background:var(--surface);border-top:1px solid var(--border);text-align:c
 <div class="shots-label">Project 2 Additional Screens</div>
 <div class="shots-grid">
 <figure class="shot-item">
-<button class="shot-btn" type="button" data-full="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/barcode_scanner.png" data-caption="Project 2 — Barcode Scanner (barcode_scanner.png)">
-<img loading="lazy" src="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/barcode_scanner.png" alt="Project 2 Barcode Scanner screen">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/barcode_scanner.png" data-caption="Project 2: Barcode scanner using the camera">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/barcode_scanner.png" alt="Barcode scanner using the camera">
 </button>
-<figcaption>Barcode Scanner</figcaption>
+<figcaption>Barcode scanner using the camera</figcaption>
 </figure>
 <figure class="shot-item">
-<button class="shot-btn" type="button" data-full="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/community_food_bank.png" data-caption="Project 2 — Community Food Bank (community_food_bank.png)">
-<img loading="lazy" src="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/community_food_bank.png" alt="Project 2 Community Food Bank screen">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/community_food_bank.png" data-caption="Project 2: Community Food Bank with shared donations">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/community_food_bank.png" alt="Community Food Bank with shared donations">
 </button>
-<figcaption>Community Food Bank</figcaption>
+<figcaption>Community Food Bank with shared donations</figcaption>
 </figure>
 </div>
 </div>

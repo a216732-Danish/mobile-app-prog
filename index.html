@@ -1,1136 +1,458 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A216732_Danish_DrNorizal_Project2 | e-Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #1b5e3f;
-      --primary-bright: #2a8559;
-      --primary-soft: #e6f3ec;
-      --amber: #f2c66d;
-      --amber-dark: #8c5a00;
-      --bg: #f4f6f4;
-      --surface: #ffffff;
-      --surface-alt: #f8faf8;
-      --text: #16201a;
-      --muted: #526158;
-      --border: #d8e2dc;
-      --receipt-bg: #fffef7;
-      --shadow: 0 10px 30px rgba(18, 56, 38, 0.08);
-      --shadow-hover: 0 18px 38px rgba(18, 56, 38, 0.14);
-      --radius: 16px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 15px;
-    }
-
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-
-    h1, h2, h3, .brand {
-      font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
-      letter-spacing: -0.02em;
-    }
-
-    /* Sticky Glass Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0.85rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--text);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .brand .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--primary);
-      display: inline-block;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 1.15rem;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover, nav a:focus {
-      color: var(--primary);
-    }
-
-    main {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 1.75rem 1.5rem 4rem;
-    }
-
-    section {
-      padding: 2.75rem 0;
-      border-bottom: 1px solid var(--border);
-      scroll-margin-top: 74px;
-    }
-
-    section:last-of-type {
-      border-bottom: none;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.5rem;
-    }
-
-    .section-title {
-      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
-      color: var(--text);
-      line-height: 1.15;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      font-size: 0.98rem;
-      margin-top: 0.3rem;
-    }
-
-    /* Hero Section */
-    #home {
-      padding-top: 0.75rem;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #0f3322 0%, #1b5e3f 65%, #23744e 100%);
-      border-radius: 20px;
-      padding: 2.4rem;
-      color: #ffffff;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 2.25rem;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(242, 198, 109, 0.16) 0%, transparent 70%);
-      top: -120px;
-      right: -80px;
-      pointer-events: none;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--amber);
-      color: #2b1d00;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 0.32rem 0.85rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
-      line-height: 1.06;
-      margin-bottom: 0.9rem;
-    }
-
-    .hero p {
-      color: #e4f2ea;
-      font-size: 0.98rem;
-      margin-bottom: 0.9rem;
-      max-width: 60ch;
-    }
-
-    .sdg-box {
-      margin-top: 1rem;
-      background: rgba(255, 255, 255, 0.1);
-      border-left: 4px solid var(--amber);
-      padding: 0.85rem 1.1rem;
-      border-radius: 0 10px 10px 0;
-      font-size: 0.93rem;
-      color: #f2faf5;
-    }
-
-    /* Interactive 4-Step Flow */
-    .flow {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.65rem;
-      margin-top: 1.35rem;
-      counter-reset: step;
-    }
-
-    .flow li {
-      counter-increment: step;
-      background: rgba(0, 0, 0, 0.18);
-      border-top: 3px solid var(--amber);
-      border-radius: 0 0 8px 8px;
-      padding: 0.6rem 0.7rem;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .flow li::before {
-      content: "0" counter(step);
-      display: block;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 0.72rem;
-      color: var(--amber);
-      margin-bottom: 0.15rem;
-    }
-
-    /* Grocery Receipt Student Card */
-    .receipt {
-      font-family: "JetBrains Mono", monospace;
-      background: var(--receipt-bg);
-      color: #1c241f;
-      padding: 1.35rem 1.35rem 2.2rem;
-      transform: rotate(1.5deg);
-      transition: transform 0.25s ease;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.24);
-      -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
-      mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
-      position: relative;
-      z-index: 2;
-    }
-
-    .receipt:hover {
-      transform: rotate(0deg) translateY(-3px);
-    }
-
-    .receipt-head {
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      padding-bottom: 0.6rem;
-      border-bottom: 2px dashed #1c241f;
-      margin-bottom: 0.6rem;
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.42rem 0;
-      font-size: 0.8rem;
-      border-bottom: 1px dashed #b9c2bc;
-    }
-
-    .meta-row:last-of-type {
-      border-bottom: 2px dashed #1c241f;
-    }
-
-    .meta-label {
-      font-weight: 700;
-      color: #1c241f;
-    }
-
-    .meta-value {
-      color: #46534b;
-      text-align: right;
-    }
-
-    .barcode {
-      height: 36px;
-      margin-top: 0.9rem;
-      background: repeating-linear-gradient(
-        90deg,
-        #111 0 2px, transparent 2px 4px,
-        #111 4px 5px, transparent 5px 8px,
-        #111 8px 11px, transparent 11px 13px,
-        #111 13px 15px, transparent 15px 19px
-      );
-    }
-
-    .receipt-foot {
-      text-align: center;
-      font-size: 0.68rem;
-      color: #46534b;
-      margin-top: 0.35rem;
-      letter-spacing: 0.05em;
-    }
-
-    /* Filter Chips */
-    .filter-bar {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--primary);
-      color: var(--text);
-    }
-
-    .filter-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    /* Grid & Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-      gap: 1.4rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--primary);
-      border-radius: var(--radius);
-      padding: 1.35rem;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .card.featured {
-      border: 2px solid var(--primary);
-      border-top-width: 5px;
-    }
-
-    .card.hidden {
-      display: none;
-    }
-
-    .card-header {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.45rem;
-    }
-
-    .card h3 {
-      font-size: 1.25rem;
-      color: var(--text);
-    }
-
-    /* Grocery Hang-Tag Pill */
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #2b1d00;
-      background: var(--amber);
-      padding: 0.22rem 0.75rem 0.22rem 0.55rem;
-      border-radius: 4px 999px 999px 4px;
-    }
-
-    .pill::before {
-      content: "○";
-      font-size: 0.72rem;
-    }
-
-    .card p {
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
-
-    .video-wrapper {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 10px;
-      background: #0d1410;
-    }
-
-    .video-wrapper iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    /* Screenshot Galleries (Labs & Projects) */
-    .shots-block {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.85rem;
-    }
-
-    .shots-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary);
-      margin-bottom: 0.6rem;
-    }
-
-    .shots-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-      gap: 0.6rem;
-    }
-
-    .shot-item {
-      margin: 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .shot-btn {
-      border: 0;
-      padding: 0;
-      background: transparent;
-      cursor: pointer;
-      aspect-ratio: 9 / 16;
-      overflow: hidden;
-      display: block;
-    }
-
-    .shot-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.2s ease;
-    }
-
-    .shot-btn:hover img {
-      transform: scale(1.04);
-    }
-
-    .shot-item figcaption {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--muted);
-      padding: 0.35rem 0.45rem;
-      text-align: center;
-      border-top: 1px solid var(--border);
-    }
-
-    .reflection-note {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--amber);
-      padding: 0.75rem 0.95rem;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.88rem;
-      color: var(--text);
-    }
-
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.65rem 1.1rem;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #ffffff;
-      text-align: center;
-      margin-top: auto;
-      transition: background-color 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn:hover {
-      background: var(--primary-bright);
-      transform: translateY(-1px);
-    }
-
-    /* Reflection Panel */
-    .reflection-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .reflection-card {
-      background: #103222;
-      color: #e6f3ec;
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
-    }
-
-    .reflection-card h3 {
-      color: var(--amber);
-      margin-bottom: 0.5rem;
-      font-size: 1.15rem;
-    }
-
-    .reflection-card p {
-      font-size: 0.93rem;
-      line-height: 1.65;
-    }
-
-    /* Panels */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.6rem;
-      box-shadow: var(--shadow);
-    }
-
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      list-style: none;
-    }
-
-    .skills-list li {
-      background: var(--primary-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.88rem;
-    }
-
-    .resources-list {
-      padding-left: 1.2rem;
-      color: var(--muted);
-    }
-
-    .resources-list li {
-      margin-bottom: 0.55rem;
-      font-size: 0.94rem;
-    }
-
-    .resources-list a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .resources-list a:hover {
-      text-decoration: underline;
-    }
-
-    footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 1.6rem 1.5rem;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 20, 15, 0.86);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      z-index: 2000;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lightbox-inner {
-      max-width: 520px;
-      width: 100%;
-      background: var(--surface);
-      border-radius: 14px;
-      padding: 0.9rem;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      position: relative;
-    }
-
-    .lightbox-inner img {
-      width: 100%;
-      max-height: 75vh;
-      object-fit: contain;
-      border-radius: 8px;
-      display: block;
-      background: #0d1410;
-    }
-
-    .lightbox-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-top: 0.65rem;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .lightbox-close {
-      border: 0;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    /* Responsive */
-    @media (max-width: 860px) {
-      header { position: static; }
-      section { scroll-margin-top: 0; }
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 1.65rem;
-      }
-      .flow {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .receipt {
-        transform: rotate(0deg);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition: none !important;
-        scroll-behavior: auto !important;
-      }
-      .card:hover, .receipt:hover, .shot-btn:hover img {
-        transform: none;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A216732_Danish_DrNorizal_Project2 | e-Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1b5e3f;--primary-bright:#2a8559;--primary-soft:#e6f3ec;--amber:#f2c66d;--bg:#f4f6f4;--surface:#fff;--surface-alt:#f8faf8;--text:#16201a;--muted:#526158;--border:#d8e2dc;--shadow:0 10px 30px rgba(18,56,38,.08);--radius:16px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:15px}
+body{font-family:Inter,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;letter-spacing:-.02em}
+header{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-container{max-width:1140px;margin:0 auto;padding:.85rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:.45rem}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--primary)}
+nav ul{list-style:none;display:flex;gap:1.15rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem}
+nav a:hover,nav a:focus{color:var(--primary)}
+main{max-width:1140px;margin:0 auto;padding:1.75rem 1.5rem 4rem}
+section{padding:2.75rem 0;border-bottom:1px solid var(--border);scroll-margin-top:74px}
+section:last-of-type{border-bottom:none}
+#home{padding-top:.75rem}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.section-title{font-size:clamp(1.7rem,3.5vw,2.3rem);line-height:1.15}
+.section-subtitle{color:var(--muted);font-size:.98rem;margin-top:.3rem}
+.hero{background:linear-gradient(135deg,#0f3322,#1b5e3f 65%,#23744e);border-radius:20px;padding:2.4rem;color:#fff;box-shadow:var(--shadow);display:grid;grid-template-columns:1.55fr 1fr;gap:2.25rem;align-items:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(242,198,109,.16),transparent 70%);top:-120px;right:-80px;pointer-events:none}
+.badge{display:inline-flex;background:var(--amber);color:#2b1d00;font-size:.78rem;font-weight:800;padding:.32rem .85rem;border-radius:999px;margin-bottom:1rem;letter-spacing:.03em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.1rem,4.5vw,3.3rem);line-height:1.06;margin-bottom:.9rem}
+.hero p{color:#e4f2ea;font-size:.98rem;margin-bottom:.9rem;max-width:60ch}
+.sdg-box{margin-top:1rem;background:rgba(255,255,255,.1);border-left:4px solid var(--amber);padding:.85rem 1.1rem;border-radius:0 10px 10px 0;font-size:.93rem}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-top:1.35rem;counter-reset:step}
+.flow li{counter-increment:step;background:rgba(0,0,0,.18);border-top:3px solid var(--amber);border-radius:0 0 8px 8px;padding:.6rem .7rem;font-size:.85rem;font-weight:700}
+.flow li::before{content:"0" counter(step);display:block;font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--amber)}
+.receipt{font-family:"JetBrains Mono",monospace;background:#fffef7;color:#1c241f;padding:1.35rem 1.35rem 2.2rem;transform:rotate(1.5deg);transition:transform .25s;box-shadow:0 16px 32px rgba(0,0,0,.24);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;position:relative;z-index:2}
+.receipt:hover{transform:translateY(-3px)}
+.receipt-head{text-align:center;font-weight:700;font-size:.95rem;letter-spacing:.08em;padding-bottom:.6rem;border-bottom:2px dashed #1c241f;margin-bottom:.6rem}
+.meta-row{display:flex;justify-content:space-between;gap:.75rem;padding:.42rem 0;font-size:.8rem;border-bottom:1px dashed #b9c2bc}
+.meta-label{font-weight:700}
+.meta-value{color:#46534b;text-align:right}
+.barcode{height:36px;margin-top:.9rem;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 13px,#111 13px 15px,transparent 15px 19px)}
+.receipt-foot{text-align:center;font-size:.68rem;color:#46534b;margin-top:.35rem}
+.filter-bar{display:flex;gap:.5rem;flex-wrap:wrap}
+.filter-btn{background:var(--surface);color:var(--muted);border:1px solid var(--border);padding:.4rem .85rem;border-radius:999px;font-size:.84rem;font-weight:600;cursor:pointer}
+.filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1.4rem}
+.card{background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--primary);border-radius:var(--radius);padding:1.35rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.85rem;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(18,56,38,.14)}
+.card.featured{border:2px solid var(--primary);border-top-width:5px}
+.card.hidden{display:none}
+.card-header{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}
+.card h3{font-size:1.25rem}
+.pill{font-size:.75rem;font-weight:700;color:#2b1d00;background:var(--amber);padding:.22rem .75rem .22rem .55rem;border-radius:4px 999px 999px 4px}
+.pill::before{content:"○ "}
+.card p{font-size:.93rem;color:var(--muted)}
+.video-wrapper{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#0d1410}
+.video-wrapper iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.shots-block{background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:.85rem}
+.shots-label{font-size:.78rem;font-weight:700;text-transform:uppercase;color:var(--primary);margin-bottom:.6rem}
+.shots-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:.6rem}
+.shot-item{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.shot-btn{border:0;background:transparent;cursor:pointer;aspect-ratio:9/16;overflow:hidden;display:block}
+.shot-btn img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.shot-btn:hover img{transform:scale(1.04)}
+.shot-item figcaption{font-size:.72rem;font-weight:600;color:var(--muted);padding:.35rem .45rem;text-align:center;border-top:1px solid var(--border)}
+.reflection-note{background:var(--surface-alt);border-left:3px solid var(--amber);padding:.75rem .95rem;border-radius:0 8px 8px 0;font-size:.88rem}
+.btn{text-decoration:none;font-weight:700;font-size:.9rem;padding:.65rem 1.1rem;border-radius:10px;background:var(--primary);color:#fff;text-align:center;margin-top:auto}
+.btn:hover{background:var(--primary-bright)}
+.reflection-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.25rem}
+.reflection-card{background:#103222;color:#e6f3ec;border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow)}
+.reflection-card h3{color:var(--amber);margin-bottom:.5rem;font-size:1.15rem}
+.reflection-card p{font-size:.93rem}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow)}
+.skills-list{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.skills-list li{background:var(--primary-soft);border:1px solid var(--border);padding:.42rem .9rem;border-radius:999px;font-weight:600;font-size:.88rem}
+.resources-list{padding-left:1.2rem;color:var(--muted)}
+.resources-list li{margin-bottom:.55rem;font-size:.94rem}
+.resources-list a{color:var(--primary);text-decoration:none;font-weight:600}
+.resources-list a:hover{text-decoration:underline}
+footer{background:var(--surface);border-top:1px solid var(--border);text-align:center;padding:1.6rem 1.5rem;color:var(--muted);font-size:.88rem}
+.lightbox{position:fixed;inset:0;background:rgba(10,20,15,.86);display:none;align-items:center;justify-content:center;padding:1.5rem;z-index:2000}
+.lightbox.open{display:flex}
+.lightbox-inner{max-width:520px;width:100%;background:var(--surface);border-radius:14px;padding:.9rem}
+.lightbox-inner img{width:100%;max-height:75vh;object-fit:contain;border-radius:8px;display:block;background:#0d1410}
+.lightbox-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.65rem;font-size:.88rem;font-weight:600}
+.lightbox-close{border:0;background:var(--primary);color:#fff;font-weight:700;padding:.35rem .75rem;border-radius:8px;cursor:pointer}
+@media(max-width:860px){header{position:static}section{scroll-margin-top:0}.hero{grid-template-columns:1fr;padding:1.65rem}.flow{grid-template-columns:repeat(2,1fr)}.receipt{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.card:hover,.receipt:hover,.shot-btn:hover img{transform:none}}
+</style>
 </head>
 <body>
+<header>
+<div class="nav-container">
+<a href="#home" class="brand"><span class="dot"></span> Danish Ariffin (A216732) <span style="color:var(--primary)">| UseItUp</span></a>
+<nav aria-label="Primary Navigation"><ul><li><a href="#home">Home</a></li><li><a href="#labs">Labs</a></li><li><a href="#projects">Projects</a></li><li><a href="#reflection">Reflection</a></li><li><a href="#skills">Skills</a></li><li><a href="#resources">Resources</a></li></ul></nav>
+</div>
+</header>
+<main>
+<section id="home">
+<div class="hero">
+<div>
+<span class="badge">SDG 12 &bull; Responsible Consumption &amp; Production</span>
+<h1>Mobile Programming e-Portfolio</h1>
+<p>Hi, I am <strong>Danish Ariffin Bin Kamrul Ariffin (A216732)</strong>, a Computer Science student at Universiti Kebangsaan Malaysia (UKM). This portfolio documents my hands-on progression through labs and projects in mobile application programming, culminating in <strong>UseItUp</strong>—an app focused on reducing everyday household food waste.</p>
+<p><strong>Learning goals:</strong> Build clean Jetpack Compose interfaces, manage state and navigation, store data with Room and Firestore, and integrate web APIs and device hardware in a working app.</p>
+<div class="sdg-box"><strong>Why SDG 12 Matters:</strong> Responsible consumption and production matters to me because small, everyday choices around what we buy, track, and reuse can significantly reduce unnecessary waste and build more sustainable habits in our communities.</div>
+<ol class="flow" aria-label="How UseItUp works"><li>Scan food</li><li>Save it</li><li>Eat soon first</li><li>Donate extras</li></ol>
+</div>
+<aside class="receipt" aria-label="Student Profile Details">
+<div class="receipt-head">USEITUP</div>
+<div class="meta-row">
+<span class="meta-label">STUDENT</span>
+<span class="meta-value">Danish Ariffin Bin Kamrul Ariffin</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">MATRIC NO.</span>
+<span class="meta-value">A216732</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">PROGRAMME</span>
+<span class="meta-value">Bachelor of Computer Science (Hons)</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">INSTRUCTOR</span>
+<span class="meta-value">Dr. Norizal</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">APP NAME</span>
+<span class="meta-value">UseItUp (SDG 12)</span>
+</div>
+<div class="barcode" aria-hidden="true"></div>
+<div class="receipt-foot">A216732-PROJECT-2-PORTFOLIO</div>
+</aside>
+</div>
+</section>
 
-  <header>
-    <div class="nav-container">
-      <a href="#home" class="brand"><span class="dot"></span> Danish Ariffin (A216732) <span style="color:var(--primary)">| UseItUp</span></a>
-      <nav aria-label="Primary Navigation">
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#labs">Labs</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#reflection">Reflection</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#resources">Resources</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+<!-- LABS -->
+<section id="labs">
+<div class="section-head">
+<div>
+<h2 class="section-title">Lab Submissions</h2>
+<p class="section-subtitle">Weekly practical labs covering core Android development and Jetpack Compose concepts.</p>
+</div>
+<div class="filter-bar" role="group" aria-label="Filter labs by topic">
+<button class="filter-btn active" data-filter="all">All (5)</button>
+<button class="filter-btn" data-filter="ui">UI &amp; Design</button>
+<button class="filter-btn" data-filter="logic">State &amp; Nav</button>
+<button class="filter-btn" data-filter="data">Database</button>
+</div>
+</div>
+<div class="grid" id="labsGrid">
+<article class="card" data-category="ui">
+<div class="card-header">
+<h3>Lab 1: UI Fundamentals</h3>
+<span class="pill">Jetpack Compose</span>
+</div>
+<p>Building structured user interfaces using declarative layouts, text, images, and basic styling.</p>
+<div class="video-wrapper">
+<iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/VJ7rTMi18Vw" title="Lab 1 UI Fundamentals video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<div class="shots-block">
+<div class="shots-label">Lab 1 Screenshot</div>
+<div class="shots-grid">
+<figure class="shot-item">
+<button class="shot-btn" type="button" data-full="assets/labs/lab1.png" data-caption="Lab 1 — UI Fundamentals (lab1.png)">
+<img loading="lazy" src="assets/labs/lab1.png" alt="Lab 1 UI Fundamentals screenshot">
+</button>
+<figcaption>Lab 1</figcaption>
+</figure>
+</div>
+</div>
+<div class="reflection-note">
+<strong>Reflection:</strong> In Lab 1, I learned how declarative UI in Jetpack Compose simplifies designing clean screen layouts compared to traditional XML. It helped me understand how spacing, alignment, and component hierarchy work together to create readable mobile screens.
+</div>
+</article>
+<article class="card" data-category="logic">
+<div class="card-header">
+<h3>Lab 2: Interaction &amp; State</h3>
+<span class="pill">State Management</span>
+</div>
+<p>Handling user input, button clicks, and reactive state updates within interactive screens.</p>
+<div class="video-wrapper">
+<iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/FHsbOSgwU_8" title="Lab 2 Interaction video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<div class="shots-block">
+<div class="shots-label">Lab 2 Screenshot</div>
+<div class="shots-grid">
+<figure class="shot-item">
+<button class="shot-btn" type="button" data-full="assets/labs/lab2.png" data-caption="Lab 2 — Interaction &amp; State (lab2.png)">
+<img loading="lazy" src="assets/labs/lab2.png" alt="Lab 2 Interaction and State screenshot">
+</button>
+<figcaption>Lab 2</figcaption>
+</figure>
+</div>
+</div>
+<div class="reflection-note">
+<strong>Reflection:</strong> Lab 2 taught me how state drives UI updates in real time whenever a user interacts with the app. Debugging input handling gave me a clearer grasp of recomposition and managing user-driven events cleanly.
+</div>
+</article>
+<article class="card" data-category="ui">
+<div class="card-header">
+<h3>Lab 3: Material Design</h3>
+<span class="pill">UI/UX</span>
+</div>
+<p>Applying Material Design 3 theming, typography, color schemes, and consistent card components.</p>
+<div class="video-wrapper">
+<iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/qGHlsalnje0" title="Lab 3 Material Design video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<div class="shots-block">
+<div class="shots-label">Lab 3 Screenshot</div>
+<div class="shots-grid">
+<figure class="shot-item">
+<button class="shot-btn" type="button" data-full="assets/labs/lab3.png" data-caption="Lab 3 — Material Design (lab3.png)">
+<img loading="lazy" src="assets/labs/lab3.png" alt="Lab 3 Material Design screenshot">
+</button>
+<figcaption>Lab 3</figcaption>
+</figure>
+</div>
+</div>
+<div class="reflection-note">
+<strong>Reflection:</strong> Through Lab 3, I saw how consistent color palettes, typography scales, and elevation make an app feel cohesive and easier to navigate. Applying Material Design guidelines directly influenced how I themed my SDG 12 project.
+</div>
+</article>
+<article class="card" data-category="logic">
+<div class="card-header">
+<h3>Lab 4: Navigation</h3>
+<span class="pill">Multi-Screen</span>
+</div>
+<p>Connecting multiple composable screens seamlessly using Navigation Compose and route management.</p>
+<div class="video-wrapper">
+<iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/Y723jy1ssJ4" title="Lab 4 Navigation video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<div class="shots-block">
+<div class="shots-label">Lab 4 Screenshots</div>
+<div class="shots-grid">
+<figure class="shot-item">
+<button class="shot-btn" type="button" data-full="assets/labs/lab4_start_screen.png" data-caption="Lab 4 — Start Screen (lab4_start_screen.png)">
+<img loading="lazy" src="assets/labs/lab4_start_screen.png" alt="Lab 4 start screen screenshot">
+</button>
+<figcaption>Start Screen</figcaption>
+</figure>
+<figure class="shot-item">
+<button class="shot-btn" type="button" data-full="assets/labs/lab4_dest_screen.png" data-caption="Lab 4 — Destination Screen (lab4_dest_screen.png)">
+<img loading="lazy" src="assets/labs/lab4_dest_screen.png" alt="Lab 4 destination screen screenshot">
+</button>
+<figcaption>Destination</figcaption>
+</figure>
+</div>
+</div>
+<div class="reflection-note">
+<strong>Reflection:</strong> Lab 4 showed me how to structure a multi-screen app flow so users can move smoothly between views without losing context. Setting up routes and back-stack behavior became the backbone for both of my course projects.
+</div>
+</article>
+<article class="card" data-category="data">
+<div class="card-header">
+<h3>Lab 5: Room Database</h3>
+<span class="pill">Local Persistence</span>
+</div>
+<p>Storing, querying, and updating structured data locally on the device using Room.</p>
+<div class="video-wrapper">
+<iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/kFNsWnpLU8o" title="Lab 5 Room Database video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<div class="shots-block">
+<div class="shots-label">Lab 5 Screenshot</div>
+<div class="shots-grid">
+<figure class="shot-item">
+<button class="shot-btn" type="button" data-full="assets/labs/lab5.png" data-caption="Lab 5 — Room Database (lab5.png)">
+<img loading="lazy" src="assets/labs/lab5.png" alt="Lab 5 Room Database screenshot">
+</button>
+<figcaption>Lab 5</figcaption>
+</figure>
+</div>
+</div>
+<div class="reflection-note">
+<strong>Reflection:</strong> Working with Room in Lab 5 bridged the gap between temporary UI state and real, persistent data. Understanding entities, DAOs, and repositories gave me the foundation to store user items reliably offline in Project 2.
+</div>
+</article>
+</div>
+</section>
 
-  <main>
-    <!-- HOME -->
-    <section id="home">
-      <div class="hero">
-        <div>
-          <span class="badge">SDG 12 &bull; Responsible Consumption &amp; Production</span>
-          <h1>Mobile Programming e-Portfolio</h1>
-          <p>
-            Hi, I am <strong>Danish Ariffin Bin Kamrul Ariffin (A216732)</strong>, a Computer Science student at Universiti Kebangsaan Malaysia (UKM). This portfolio documents my hands-on progression through labs and projects in mobile application programming, culminating in <strong>UseItUp</strong>—an app focused on reducing everyday household food waste.
-          </p>
-          <p>
-            <strong>Learning goals:</strong> Build clean Jetpack Compose interfaces, manage state and navigation, store data with Room and Firestore, and integrate web APIs and device hardware in a working app.
-          </p>
-          <div class="sdg-box">
-            <strong>Why SDG 12 Matters:</strong> Responsible consumption and production matters to me because small, everyday choices around what we buy, track, and reuse can significantly reduce unnecessary waste and build more sustainable habits in our communities.
-          </div>
-          <ol class="flow" aria-label="How UseItUp works">
-            <li>Scan food</li>
-            <li>Save it</li>
-            <li>Eat soon first</li>
-            <li>Donate extras</li>
-          </ol>
-        </div>
+<!-- PROJECTS -->
+<section id="projects">
+<div class="section-head">
+<div>
+<h2 class="section-title">Projects</h2>
+<p class="section-subtitle">Applied SDG 12 mobile applications combining multi-screen navigation, data persistence, APIs, and sensors.</p>
+</div>
+</div>
+<div class="grid">
+<article class="card">
+<div class="card-header">
+<h3>Project 1: UseItUp</h3>
+<span class="pill">SDG 12 &bull; Navigation</span>
+</div>
+<p><strong>Problem Statement:</strong> In many households, cooked food and raw ingredients are thrown away because people forget what is stored in their fridge or pantry until it spoils. UseItUp solves this by tracking kitchen items by storage location (Fridge, Freezer, Pantry) and consumption priority (Fresh, Eat soon, Urgent), so households know what to cook or eat first.</p>
+<div class="video-wrapper">
+<iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/uddW1Qgm6HA" title="Project 1 UseItUp VSR demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<div class="shots-block">
+<div class="shots-label">Project 1 Screenshots (5 screens)</div>
+<div class="shots-grid">
+<figure class="shot-item">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/homescreen.png" data-caption="Project 1 — Home">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/homescreen.png" alt="Project 1 Home screen">
+</button>
+<figcaption>Home</figcaption>
+</figure>
+<figure class="shot-item">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/add_food.png" data-caption="Project 1 — Add Food">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/add_food.png" alt="Project 1 Add Food screen">
+</button>
+<figcaption>Add Food</figcaption>
+</figure>
+<figure class="shot-item">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_list.png" data-caption="Project 1 — Food List">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_list.png" alt="Project 1 Food List screen">
+</button>
+<figcaption>Food List</figcaption>
+</figure>
+<figure class="shot-item">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_details.png" data-caption="Project 1 — Food Details">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_details.png" alt="Project 1 Food Details screen">
+</button>
+<figcaption>Food Details</figcaption>
+</figure>
+<figure class="shot-item">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_priority.png" data-caption="Project 1 — Priority Check">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/food_priority.png" alt="Project 1 Priority Check screen">
+</button>
+<figcaption>Priority Check</figcaption>
+</figure>
+</div>
+</div>
+<div class="reflection-note">
+<strong>Lessons Learned:</strong> Building Project 1 strengthened my ability to connect multiple screens with shared state via ViewModel. It also taught me the importance of designing a straightforward user flow before adding more complex backend features.
+</div>
+<a href="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1" target="_blank" rel="noopener noreferrer" class="btn">View on GitHub</a>
+</article>
+<article class="card featured">
+<div class="card-header">
+<h3>Project 2: UseItUp (Final)</h3>
+<span class="pill">SDG 12 &bull; Room, API &amp; Cloud</span>
+</div>
+<p><strong>Problem Statement:</strong> Food is wasted when households lose track of what they have or cannot finish it in time. This version lets users scan a barcode with the camera (CameraX and ML Kit), fetch product details from the Open Food Facts API, save items on the device with Room, and donate food to a shared Community Food Bank in Firebase Firestore.</p>
+<div class="video-wrapper">
+<iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/LRyQ6kJYqtk" title="Project 2 UseItUp VSR demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<div class="shots-block">
+<div class="shots-label">Project 2 Additional Screens</div>
+<div class="shots-grid">
+<figure class="shot-item">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/barcode_scanner.png" data-caption="Project 2 — Barcode Scanner (barcode_scanner.png)">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/barcode_scanner.png" alt="Project 2 Barcode Scanner screen">
+</button>
+<figcaption>Barcode Scanner</figcaption>
+</figure>
+<figure class="shot-item">
+<button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/community_food_bank.png" data-caption="Project 2 — Community Food Bank (community_food_bank.png)">
+<img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/community_food_bank.png" alt="Project 2 Community Food Bank screen">
+</button>
+<figcaption>Community Food Bank</figcaption>
+</figure>
+</div>
+</div>
+<div class="reflection-note">
+<strong>Lessons Learned:</strong> Building Project 2 showed me how each data source has its own job: Room keeps a household’s food list on the device, Open Food Facts supplies product details, and Firestore shares donations. Connecting them taught me to handle work that finishes later, such as network requests and database updates.
+</div>
+<a href="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project2" target="_blank" rel="noopener noreferrer" class="btn">View on GitHub</a>
+</article>
+</div>
+</section>
 
-        <aside class="receipt" aria-label="Student Profile Details">
-          <div class="receipt-head">USEITUP</div>
-          <div class="meta-row">
-            <span class="meta-label">STUDENT</span>
-            <span class="meta-value">Danish Ariffin Bin Kamrul Ariffin</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-label">MATRIC NO.</span>
-            <span class="meta-value">A216732</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-label">PROGRAMME</span>
-            <span class="meta-value">Bachelor of Computer Science (Hons)</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-label">INSTRUCTOR</span>
-            <span class="meta-value">Dr. Norizal</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-label">APP NAME</span>
-            <span class="meta-value">UseItUp (SDG 12)</span>
-          </div>
-          <div class="barcode" aria-hidden="true"></div>
-          <div class="receipt-foot">A216732-PROJECT-2-PORTFOLIO</div>
-        </aside>
-      </div>
-    </section>
+<section id="reflection">
+<div class="section-head">
+<div>
+<h2 class="section-title">Reflection &amp; Learning Journey</h2>
+<p class="section-subtitle">My growth from Lab 1 through Project 2.</p>
+</div>
+</div>
+<div class="reflection-grid">
+<div class="reflection-card">
+<h3>From labs to projects</h3>
+<p>The labs built up one skill at a time: layouts, state, Material Design, navigation, and then Room. Project 1 made me combine them into one flow with shared ViewModel state, and Project 2 extended that flow to seven screens.</p>
+</div>
+<div class="reflection-card">
+<h3>Challenges</h3>
+<p>The main challenge in Project 2 was fitting together parts that behave differently: a live camera preview, a network request, a local database, and a cloud collection. Each one had to feed the screens without making the app confusing to use.</p>
+</div>
+<div class="reflection-card">
+<h3>SDG 12 impact</h3>
+<p>UseItUp supports responsible consumption by making stored food visible, so users can see what to eat first. When they cannot finish something, the Community Food Bank gives it a chance to be used by someone else instead of being thrown away.</p>
+</div>
+</div>
+</section>
 
-    <!-- LABS -->
-    <section id="labs">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Lab Submissions</h2>
-          <p class="section-subtitle">Weekly practical labs covering core Android development and Jetpack Compose concepts.</p>
-        </div>
-        <div class="filter-bar" role="group" aria-label="Filter labs by topic">
-          <button class="filter-btn active" data-filter="all">All (5)</button>
-          <button class="filter-btn" data-filter="ui">UI &amp; Design</button>
-          <button class="filter-btn" data-filter="logic">State &amp; Nav</button>
-          <button class="filter-btn" data-filter="data">Database</button>
-        </div>
-      </div>
+<section id="skills">
+<div class="section-head">
+<div>
+<h2 class="section-title">Skills &amp; Tech Stack</h2>
+<p class="section-subtitle">Core technologies and tools used across the labs and projects.</p>
+</div>
+</div>
+<div class="panel"><ul class="skills-list"><li>Kotlin</li><li>Jetpack Compose</li><li>Material Design 3</li><li>Navigation Compose</li><li>ViewModel &amp; State</li><li>Room Database</li><li>REST APIs (Retrofit)</li><li>CameraX</li><li>ML Kit Barcode Scanning</li><li>Firebase Firestore</li><li>Android Studio</li><li>Git &amp; GitHub</li></ul></div>
+</section>
 
-      <div class="grid" id="labsGrid">
-        <article class="card" data-category="ui">
-          <div class="card-header">
-            <h3>Lab 1: UI Fundamentals</h3>
-            <span class="pill">Jetpack Compose</span>
-          </div>
-          <p>Building structured user interfaces using declarative layouts, text, images, and basic styling.</p>
-          <div class="video-wrapper">
-            <iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/VJ7rTMi18Vw" title="Lab 1 UI Fundamentals video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="shots-block">
-            <div class="shots-label">Lab 1 Screenshot</div>
-            <div class="shots-grid">
-              <figure class="shot-item">
-                <button class="shot-btn" type="button" data-full="assets/labs/lab1.png" data-caption="Lab 1 — UI Fundamentals (lab1.png)">
-                  <img loading="lazy" src="assets/labs/lab1.png" alt="Lab 1 UI Fundamentals screenshot" />
-                </button>
-                <figcaption>Lab 1</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="reflection-note">
-            <strong>Reflection:</strong> In Lab 1, I learned how declarative UI in Jetpack Compose simplifies designing clean screen layouts compared to traditional XML. It helped me understand how spacing, alignment, and component hierarchy work together to create readable mobile screens.
-          </div>
-        </article>
-
-        <article class="card" data-category="logic">
-          <div class="card-header">
-            <h3>Lab 2: Interaction &amp; State</h3>
-            <span class="pill">State Management</span>
-          </div>
-          <p>Handling user input, button clicks, and reactive state updates within interactive screens.</p>
-          <div class="video-wrapper">
-            <iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/FHsbOSgwU_8" title="Lab 2 Interaction video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="shots-block">
-            <div class="shots-label">Lab 2 Screenshot</div>
-            <div class="shots-grid">
-              <figure class="shot-item">
-                <button class="shot-btn" type="button" data-full="assets/labs/lab2.png" data-caption="Lab 2 — Interaction &amp; State (lab2.png)">
-                  <img loading="lazy" src="assets/labs/lab2.png" alt="Lab 2 Interaction and State screenshot" />
-                </button>
-                <figcaption>Lab 2</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="reflection-note">
-            <strong>Reflection:</strong> Lab 2 taught me how state drives UI updates in real time whenever a user interacts with the app. Debugging input handling gave me a clearer grasp of recomposition and managing user-driven events cleanly.
-          </div>
-        </article>
-
-        <article class="card" data-category="ui">
-          <div class="card-header">
-            <h3>Lab 3: Material Design</h3>
-            <span class="pill">UI/UX</span>
-          </div>
-          <p>Applying Material Design 3 theming, typography, color schemes, and consistent card components.</p>
-          <div class="video-wrapper">
-            <iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/qGHlsalnje0" title="Lab 3 Material Design video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="shots-block">
-            <div class="shots-label">Lab 3 Screenshot</div>
-            <div class="shots-grid">
-              <figure class="shot-item">
-                <button class="shot-btn" type="button" data-full="assets/labs/lab3.png" data-caption="Lab 3 — Material Design (lab3.png)">
-                  <img loading="lazy" src="assets/labs/lab3.png" alt="Lab 3 Material Design screenshot" />
-                </button>
-                <figcaption>Lab 3</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="reflection-note">
-            <strong>Reflection:</strong> Through Lab 3, I saw how consistent color palettes, typography scales, and elevation make an app feel cohesive and easier to navigate. Applying Material Design guidelines directly influenced how I themed my SDG 12 project.
-          </div>
-        </article>
-
-        <article class="card" data-category="logic">
-          <div class="card-header">
-            <h3>Lab 4: Navigation</h3>
-            <span class="pill">Multi-Screen</span>
-          </div>
-          <p>Connecting multiple composable screens seamlessly using Navigation Compose and route management.</p>
-          <div class="video-wrapper">
-            <iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/Y723jy1ssJ4" title="Lab 4 Navigation video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="shots-block">
-            <div class="shots-label">Lab 4 Screenshots</div>
-            <div class="shots-grid">
-              <figure class="shot-item">
-                <button class="shot-btn" type="button" data-full="assets/labs/lab4_start_screen.png" data-caption="Lab 4 — Start Screen (lab4_start_screen.png)">
-                  <img loading="lazy" src="assets/labs/lab4_start_screen.png" alt="Lab 4 start screen screenshot" />
-                </button>
-                <figcaption>Start Screen</figcaption>
-              </figure>
-              <figure class="shot-item">
-                <button class="shot-btn" type="button" data-full="assets/labs/lab4_dest_screen.png" data-caption="Lab 4 — Destination Screen (lab4_dest_screen.png)">
-                  <img loading="lazy" src="assets/labs/lab4_dest_screen.png" alt="Lab 4 destination screen screenshot" />
-                </button>
-                <figcaption>Destination</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="reflection-note">
-            <strong>Reflection:</strong> Lab 4 showed me how to structure a multi-screen app flow so users can move smoothly between views without losing context. Setting up routes and back-stack behavior became the backbone for both of my course projects.
-          </div>
-        </article>
-
-        <article class="card" data-category="data">
-          <div class="card-header">
-            <h3>Lab 5: Room Database</h3>
-            <span class="pill">Local Persistence</span>
-          </div>
-          <p>Storing, querying, and updating structured data locally on the device using Room.</p>
-          <div class="video-wrapper">
-            <iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/kFNsWnpLU8o" title="Lab 5 Room Database video demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="shots-block">
-            <div class="shots-label">Lab 5 Screenshot</div>
-            <div class="shots-grid">
-              <figure class="shot-item">
-                <button class="shot-btn" type="button" data-full="assets/labs/lab5.png" data-caption="Lab 5 — Room Database (lab5.png)">
-                  <img loading="lazy" src="assets/labs/lab5.png" alt="Lab 5 Room Database screenshot" />
-                </button>
-                <figcaption>Lab 5</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="reflection-note">
-            <strong>Reflection:</strong> Working with Room in Lab 5 bridged the gap between temporary UI state and real, persistent data. Understanding entities, DAOs, and repositories gave me the foundation to store user items reliably offline in Project 2.
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Projects</h2>
-          <p class="section-subtitle">Applied SDG 12 mobile applications combining multi-screen navigation, data persistence, APIs, and sensors.</p>
-        </div>
-      </div>
-
-      <div class="grid">
-        <article class="card">
-          <div class="card-header">
-            <h3>Project 1: UseItUp</h3>
-            <span class="pill">SDG 12 &bull; Navigation</span>
-          </div>
-          <p><strong>Problem Statement:</strong> In many households, cooked food and raw ingredients are thrown away because people forget what is stored in their fridge or pantry until it spoils. UseItUp solves this by tracking kitchen items by storage location (Fridge, Freezer, Pantry) and consumption priority (Fresh, Eat soon, Urgent), so households know what to cook or eat first.</p>
-          <div class="video-wrapper">
-            <iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/uddW1Qgm6HA" title="Project 1 UseItUp VSR demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="shots-block">
-            <div class="shots-label">Project 1 Screenshots (5 screens)</div>
-            <div class="shots-grid">
-              <figure class="shot-item">
-                <button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/lab1.png" data-caption="Project 1 — Screen 1">
-                  <img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/lab1.png" alt="Project 1 screen 1" />
-                </button>
-                <figcaption>Screen 1</figcaption>
-              </figure>
-              <figure class="shot-item">
-                <button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/lab2.png" data-caption="Project 1 — Screen 2">
-                  <img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/lab2.png" alt="Project 1 screen 2" />
-                </button>
-                <figcaption>Screen 2</figcaption>
-              </figure>
-              <figure class="shot-item">
-                <button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/lab3.png" data-caption="Project 1 — Screen 3">
-                  <img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/lab3.png" alt="Project 1 screen 3" />
-                </button>
-                <figcaption>Screen 3</figcaption>
-              </figure>
-              <figure class="shot-item">
-                <button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/lab4_start_screen.png" data-caption="Project 1 — Screen 4">
-                  <img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/lab4_start_screen.png" alt="Project 1 screen 4" />
-                </button>
-                <figcaption>Screen 4</figcaption>
-              </figure>
-              <figure class="shot-item">
-                <button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/lab4_dest_screen.png" data-caption="Project 1 — Screen 5">
-                  <img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project1/master/assets/screenshots/lab4_dest_screen.png" alt="Project 1 screen 5" />
-                </button>
-                <figcaption>Screen 5</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="reflection-note">
-            <strong>Lessons Learned:</strong> Building Project 1 strengthened my ability to connect multiple screens with shared state via ViewModel. It also taught me the importance of designing a straightforward user flow before adding more complex backend features.
-          </div>
-          <a href="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1" target="_blank" rel="noopener noreferrer" class="btn">View on GitHub</a>
-        </article>
-
-        <article class="card featured">
-          <div class="card-header">
-            <h3>Project 2: UseItUp (Final)</h3>
-            <span class="pill">SDG 12 &bull; Room, API &amp; Cloud</span>
-          </div>
-          <p><strong>Problem Statement:</strong> Food is wasted when households lose track of what they have or cannot finish it in time. This version lets users scan a barcode with the camera (CameraX and ML Kit), fetch product details from the Open Food Facts API, save items on the device with Room, and donate food to a shared Community Food Bank in Firebase Firestore.</p>
-          <div class="video-wrapper">
-            <iframe referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube.com/embed/LRyQ6kJYqtk" title="Project 2 UseItUp VSR demonstration" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="shots-block">
-            <div class="shots-label">Project 2 Additional Screens</div>
-            <div class="shots-grid">
-              <figure class="shot-item">
-                <button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/barcode_scanner.jpg" data-caption="Project 2 — Barcode Scanner (barcode_scanner.jpg)">
-                  <img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/barcode_scanner.jpg" alt="Project 2 Barcode Scanner screen" />
-                </button>
-                <figcaption>Barcode Scanner</figcaption>
-              </figure>
-              <figure class="shot-item">
-                <button class="shot-btn" type="button" data-full="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/community_food_bank.png" data-caption="Project 2 — Community Food Bank (community_food_bank.png)">
-                  <img loading="lazy" src="https://raw.githubusercontent.com/a216732-Danish/A216732_Danish_DrNorizal_Project2/master/assets/screenshots/community_food_bank.png" alt="Project 2 Community Food Bank screen" />
-                </button>
-                <figcaption>Community Food Bank</figcaption>
-              </figure>
-            </div>
-          </div>
-          <div class="reflection-note">
-            <strong>Lessons Learned:</strong> Building Project 2 showed me how each data source has its own job: Room keeps a household’s food list on the device, Open Food Facts supplies product details, and Firestore shares donations. Connecting them taught me to handle work that finishes later, such as network requests and database updates.
-          </div>
-          <a href="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project2" target="_blank" rel="noopener noreferrer" class="btn">View on GitHub</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- REFLECTION -->
-    <section id="reflection">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Reflection &amp; Learning Journey</h2>
-          <p class="section-subtitle">My growth from Lab 1 through Project 2.</p>
-        </div>
-      </div>
-      <div class="reflection-grid">
-        <div class="reflection-card">
-          <h3>From labs to projects</h3>
-          <p>The labs built up one skill at a time: layouts, state, Material Design, navigation, and then Room. Project 1 made me combine them into one flow with shared ViewModel state, and Project 2 extended that flow to seven screens.</p>
-        </div>
-        <div class="reflection-card">
-          <h3>Challenges</h3>
-          <p>The main challenge in Project 2 was fitting together parts that behave differently: a live camera preview, a network request, a local database, and a cloud collection. Each one had to feed the screens without making the app confusing to use.</p>
-        </div>
-        <div class="reflection-card">
-          <h3>SDG 12 impact</h3>
-          <p>UseItUp supports responsible consumption by making stored food visible, so users can see what to eat first. When they cannot finish something, the Community Food Bank gives it a chance to be used by someone else instead of being thrown away.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Skills &amp; Tech Stack</h2>
-          <p class="section-subtitle">Core technologies and tools used across the labs and projects.</p>
-        </div>
-      </div>
-      <div class="panel">
-        <ul class="skills-list">
-          <li>Kotlin</li>
-          <li>Jetpack Compose</li>
-          <li>Material Design 3</li>
-          <li>Navigation Compose</li>
-          <li>ViewModel &amp; State</li>
-          <li>Room Database</li>
-          <li>REST APIs (Retrofit)</li>
-          <li>CameraX</li>
-          <li>ML Kit Barcode Scanning</li>
-          <li>Firebase Firestore</li>
-          <li>Android Studio</li>
-          <li>Git &amp; GitHub</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- RESOURCES -->
-    <section id="resources">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Resources &amp; References</h2>
-          <p class="section-subtitle">Repositories, tools, and acknowledgements.</p>
-        </div>
-      </div>
-      <div class="panel">
-        <ul class="resources-list">
-          <li><strong>Project 1 Repository:</strong> <a href="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1" target="_blank" rel="noopener noreferrer">A216732_Danish_DrNorizal_Project1</a></li>
-          <li><strong>Project 2 Repository:</strong> <a href="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project2" target="_blank" rel="noopener noreferrer">A216732_Danish_DrNorizal_Project2</a></li>
-          <li><strong>API:</strong> <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer">Open Food Facts</a></li>
-          <li><strong>Libraries &amp; Platforms:</strong> Retrofit, CameraX, ML Kit, Android Jetpack Compose, Material 3, Room Persistence Library, Firebase, and YouTube Unlisted Video Hosting.</li>
-          <li><strong>AI Assistance Acknowledgement:</strong> AI assistance (Gemini and Claude) was used to help generate and refine the HTML/CSS layout and draft reflective text based on my course work and project details.</li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Danish Ariffin Bin Kamrul Ariffin (A216732) &mdash; Bachelor of Computer Science with Honours, UKM</p>
-  </footer>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
-    <div class="lightbox-inner">
-      <img id="lightboxImg" src="" alt="" />
-      <div class="lightbox-bar">
-        <span id="lightboxCaption"></span>
-        <button class="lightbox-close" type="button" id="lightboxClose">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // Lab category filter
-    const filterButtons = document.querySelectorAll(".filter-btn");
-    const labCards = document.querySelectorAll("#labsGrid .card");
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const filter = btn.dataset.filter;
-
-        labCards.forEach((card) => {
-          const match = filter === "all" || card.dataset.category === filter;
-          card.classList.toggle("hidden", !match);
-        });
-      });
-    });
-
-    // Screenshot lightbox
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
-    const lightboxCaption = document.getElementById("lightboxCaption");
-    const lightboxClose = document.getElementById("lightboxClose");
-
-    document.querySelectorAll(".shot-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        lightboxImg.src = btn.dataset.full;
-        lightboxImg.alt = btn.dataset.caption;
-        lightboxCaption.textContent = btn.dataset.caption;
-        lightbox.classList.add("open");
-      });
-    });
-
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      lightboxImg.src = "";
-    }
-
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
-    });
-  </script>
+<section id="resources">
+<div class="section-head">
+<div>
+<h2 class="section-title">Resources &amp; References</h2>
+<p class="section-subtitle">Repositories, tools, and acknowledgements.</p>
+</div>
+</div>
+<div class="panel">
+<ul class="resources-list">
+<li><strong>Project 1 Repository:</strong> <a href="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project1" target="_blank" rel="noopener noreferrer">A216732_Danish_DrNorizal_Project1</a></li>
+<li><strong>Project 2 Repository:</strong> <a href="https://github.com/a216732-Danish/A216732_Danish_DrNorizal_Project2" target="_blank" rel="noopener noreferrer">A216732_Danish_DrNorizal_Project2</a></li>
+<li><strong>API:</strong> <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer">Open Food Facts</a></li>
+<li><strong>Libraries &amp; Platforms:</strong> Retrofit, CameraX, ML Kit, Android Jetpack Compose, Material 3, Room Persistence Library, Firebase, and YouTube Unlisted Video Hosting.</li>
+<li><strong>AI Assistance Acknowledgement:</strong> AI assistance (Gemini and Claude) was used to help generate and refine the HTML/CSS layout and draft reflective text based on my course work and project details.</li>
+</ul>
+</div>
+</section>
+</main>
+<footer><p>&copy; 2026 Danish Ariffin Bin Kamrul Ariffin (A216732) &mdash; Bachelor of Computer Science with Honours, UKM</p></footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+<div class="lightbox-inner">
+<img id="lightboxImg" src="" alt="">
+<div class="lightbox-bar"><span id="lightboxCaption"></span><button class="lightbox-close" type="button" id="lightboxClose">Close</button></div>
+</div>
+</div>
+<script>
+const filterButtons = document.querySelectorAll(".filter-btn");
+const labCards = document.querySelectorAll("#labsGrid .card");
+filterButtons.forEach((btn) => btn.addEventListener("click", () => {
+  filterButtons.forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+  const filter = btn.dataset.filter;
+  labCards.forEach((card) => card.classList.toggle("hidden", !(filter === "all" || card.dataset.category === filter)));
+}));
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+function closeLightbox() { lightbox.classList.remove("open"); lightboxImg.src = ""; }
+document.querySelectorAll(".shot-btn").forEach((btn) => btn.addEventListener("click", () => {
+  lightboxImg.src = btn.dataset.full;
+  lightboxImg.alt = btn.dataset.caption;
+  document.getElementById("lightboxCaption").textContent = btn.dataset.caption;
+  lightbox.classList.add("open");
+}));
+document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+</script>
 </body>
 </html>
